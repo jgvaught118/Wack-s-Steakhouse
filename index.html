@@ -7,19 +7,28 @@
 <meta name="claude:search" content="Website and reservation form for Wack’s Steakhouse, an elegant private-dining steakhouse. Guests choose a location, weekend date, seating time, steaks, crab or lobster, sides and special requests, then text the reservation. Dark, black-and-gold fine-dining look.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@500;600&family=Playfair+Display:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#0e0b09;--panel:#171210;--ink:#efe6d8;--muted:#a3937f;--gold:#c9a45c;--gold2:#e4c98a;--line:#3a2f23;--wine:#7a1f2b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg) radial-gradient(ellipse at top,#241a13 0%,var(--bg) 60%) no-repeat;color:var(--ink);font:18px/1.6 "Cormorant Garamond",Georgia,serif}
 .wrap{max-width:620px;margin:0 auto;padding:0 18px 56px}
-.hero{text-align:center;padding:48px 0 28px}
+.hero{text-align:center;padding:52px 0 30px}
 .est{letter-spacing:6px;text-transform:uppercase;font-size:12px;color:var(--gold);font-family:system-ui,sans-serif}
-h1{font:700 44px/1.1 "Playfair Display",Georgia,serif;margin:14px 0 6px;color:var(--gold2);letter-spacing:1px}
-.orn{display:flex;align-items:center;gap:12px;justify-content:center;color:var(--gold);margin:14px 0}
-.orn:before,.orn:after{content:"";height:1px;width:70px;background:var(--gold);opacity:.6}
-.tag{font-style:italic;color:var(--muted);font-size:20px;margin:0}
+.name{margin:22px 0 0;font-family:"Cinzel Decorative","Playfair Display",Georgia,serif;font-weight:900;font-size:clamp(46px,15vw,76px);line-height:1;letter-spacing:2px;background:linear-gradient(180deg,#f3dfa8 0%,#c9a45c 55%,#9c7a38 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;text-shadow:none}
+.name2{margin:10px 0 0;font-family:"Cinzel","Playfair Display",Georgia,serif;font-weight:600;font-size:clamp(20px,6.2vw,30px);letter-spacing:.42em;padding-left:.42em;text-transform:uppercase;color:var(--gold2)}
+.orn{display:flex;align-items:center;gap:12px;justify-content:center;color:var(--gold);margin:22px 0 18px}
+.orn:before,.orn:after{content:"";height:1px;width:80px;background:linear-gradient(90deg,transparent,var(--gold))}
+.orn:after{background:linear-gradient(270deg,transparent,var(--gold))}
+.tag{font-style:italic;color:var(--ink);font-size:22px;margin:0 auto;max-width:460px;line-height:1.45}
+.lede{color:var(--muted);font-size:18px;max-width:470px;margin:14px auto 0}
+.feat{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin:26px 0 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.feat div{padding:16px 8px;border-left:1px solid var(--line)}
+.feat div:first-child{border-left:0}
+.feat b{display:block;font:600 12px "Cinzel",Georgia,serif;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:4px}
+.feat span{display:block;font-size:16px;line-height:1.35;color:var(--muted)}
+.facts{margin:16px 0 0;font:12px system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
 section{background:var(--panel);border:1px solid var(--line);border-top:2px solid var(--gold);padding:22px 20px;margin:18px 0}
 h2{font:600 13px system-ui,sans-serif;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin:0 0 4px}
 .cap{font-family:"Playfair Display",Georgia,serif;font-size:22px;margin:0 0 12px;color:var(--ink)}
@@ -31,6 +40,8 @@ h2{font:600 13px system-ui,sans-serif;letter-spacing:3px;text-transform:uppercas
 .opts input:checked+span{background:var(--gold);color:#1a120b;border-color:var(--gold);font-weight:600}
 .opts input:focus-visible+span{outline:2px solid var(--gold2);outline-offset:2px}
 .opts span:hover{border-color:var(--gold)}
+.opts .lock{cursor:default;border-color:var(--gold);color:var(--gold2);background:#241a13}
+.opts .lock:hover{border-color:var(--gold)}
 input[type=text],textarea{width:100%;padding:12px;border:1px solid var(--line);background:#0e0b09;color:var(--ink);font:18px "Cormorant Garamond",Georgia,serif}
 input[type=text]:focus,textarea:focus{outline:1px solid var(--gold);border-color:var(--gold)}
 textarea{min-height:90px;resize:vertical}
@@ -43,16 +54,23 @@ textarea{min-height:90px;resize:vertical}
 #done pre{text-align:left;white-space:pre-wrap;background:#0e0b09;border:1px dashed var(--line);padding:14px;font:15px/1.5 system-ui,sans-serif;color:var(--ink)}
 .row{display:flex;gap:10px;margin-top:10px}
 footer{text-align:center;color:var(--muted);font-style:italic;margin-top:28px;font-size:16px}
-@media(max-width:420px){h1{font-size:36px}}
+@media(max-width:420px){.feat{grid-template-columns:1fr}.feat div{border-left:0;border-top:1px solid var(--line)}.feat div:first-child{border-top:0}}
 </style>
 </head>
 <body>
 <div class="wrap">
 <div class="hero">
 <div class="est">Est. 2026 · Private Dining</div>
-<h1>Wack’s Steakhouse</h1>
+<h1 class="name" style="font-weight:900">Wack’s</h1>
+<div class="name2">Steakhouse</div>
 <div class="orn">✦</div>
-<p class="tag">An intimate evening of fire, butter and the finest cuts, prepared just for you.</p>
+<p class="tag">Your table is set, the grill is hot, and the chef is cooking only for you. Build your own dinner below, from first bite to the last, and we’ll take care of the rest.</p>
+<div class="feat">
+<div><b>The Cuts</b><span>Japanese A5 Wagyu and picanha, with prime steakhouse favorites</span></div>
+<div><b>The Sea</b><span>Crab legs, lobster tail and grilled shrimp</span></div>
+<div><b>The Table</b><span>Shared starters and sides, served family style</span></div>
+</div>
+<p class="facts">Gilbert &amp; Mesa · Seatings 4:30 to 8:00</p>
 </div>
 
 <form id="f" autocomplete="off">
@@ -61,8 +79,8 @@ footer{text-align:center;color:var(--muted);font-style:italic;margin-top:28px;fo
 
 <section><h2>The Setting</h2><p class="cap">Where shall we host you?</p>
 <div class="opts">
-<label><input type="radio" name="loc" value="My house"><span>My house</span></label>
-<label><input type="radio" name="loc" value="Your house"><span>Your house</span></label>
+<label><input type="radio" name="loc" value="Gilbert location"><span>Gilbert location</span></label>
+<label><input type="radio" name="loc" value="Mesa location"><span>Mesa location</span></label>
 </div></section>
 
 <section><h2>The Evening</h2><p class="cap">Choose your date</p>
@@ -74,54 +92,66 @@ footer{text-align:center;color:var(--muted);font-style:italic;margin-top:28px;fo
 <label><input type="radio" name="date" value="Sun, Jan 3"><span>Sun, Jan 3</span></label>
 <label><input type="radio" name="date" value="Sat, Jan 9"><span>Sat, Jan 9</span></label>
 <label><input type="radio" name="date" value="Sun, Jan 10"><span>Sun, Jan 10</span></label>
-<label><input type="radio" name="date" value="Sat, Jan 16"><span>Sat, Jan 16</span></label>
-<label><input type="radio" name="date" value="Sun, Jan 17"><span>Sun, Jan 17</span></label>
 </div>
 <p class="hint" style="margin:14px 0 6px">Prefer another evening?</p>
 <input type="text" id="odate" placeholder="Another date that suits you">
 <p class="cap" style="margin:18px 0 8px">Seating time</p>
 <div class="opts">
-<label><input type="radio" name="time" value="Early (around 4:30)"><span>Early · 4:30</span></label>
-<label><input type="radio" name="time" value="Classic (around 6:00)"><span>Classic · 6:00</span></label>
-<label><input type="radio" name="time" value="Late (around 7:30)"><span>Late · 7:30</span></label>
+<label><input type="radio" name="time" value="4:30 PM"><span>4:30</span></label>
+<label><input type="radio" name="time" value="5:00 PM"><span>5:00</span></label>
+<label><input type="radio" name="time" value="5:30 PM"><span>5:30</span></label>
+<label><input type="radio" name="time" value="6:00 PM"><span>6:00</span></label>
+<label><input type="radio" name="time" value="6:30 PM"><span>6:30</span></label>
+<label><input type="radio" name="time" value="7:00 PM"><span>7:00</span></label>
+<label><input type="radio" name="time" value="7:30 PM"><span>7:30</span></label>
+<label><input type="radio" name="time" value="8:00 PM"><span>8:00</span></label>
+</div></section>
+
+<section><h2>To Begin</h2><p class="cap">Appetizers</p>
+<p class="hint">Choose up to two.</p>
+<div class="opts">
+<label><input type="checkbox" name="app" value="Smoked cream cheese with crackers and raspberry chipotle jam"><span>Smoked cream cheese, crackers &amp; raspberry chipotle jam</span></label>
+<label><input type="checkbox" name="app" value="Buffalo chicken dip with tortilla chips"><span>Buffalo chicken dip &amp; tortilla chips</span></label>
+<label><input type="checkbox" name="app" value="Grilled sausages"><span>Grilled sausages</span></label>
+<label><input type="checkbox" name="app" value="Shrimp cocktail"><span>Shrimp cocktail</span></label>
+<label><input type="checkbox" name="app" value="Bruschetta"><span>Bruschetta</span></label>
 </div></section>
 
 <section><h2>From the Grill</h2><p class="cap">The Steaks</p>
-<p class="hint">Select as many as you’d like to sample. Portions are sized by the chef.</p>
+<p class="hint">Two house cuts are on the table for every guest. All steaks are cooked medium rare.</p>
+<div class="opts locked">
+<span class="lock">✦ Japanese A5 Wagyu</span>
+<span class="lock">✦ Picanha</span>
+</div>
+<p class="hint" style="margin:14px 0 8px">Add any others you’d like to sample:</p>
 <div class="opts">
-<label><input type="checkbox" name="steak" value="Japanese A5 Wagyu"><span>Japanese A5 Wagyu</span></label>
 <label><input type="checkbox" name="steak" value="Filet mignon"><span>Filet mignon</span></label>
-<label><input type="checkbox" name="steak" value="Picanha"><span>Picanha</span></label>
 <label><input type="checkbox" name="steak" value="Dry-aged NY strip"><span>Dry-aged NY strip</span></label>
 <label><input type="checkbox" name="steak" value="Ribeye"><span>Ribeye</span></label>
-</div>
-<p class="cap" style="margin:18px 0 8px">Temperature</p>
-<div class="opts">
-<label><input type="radio" name="temp" value="Rare"><span>Rare</span></label>
-<label><input type="radio" name="temp" value="Medium rare"><span>Medium rare</span></label>
-<label><input type="radio" name="temp" value="Medium"><span>Medium</span></label>
-<label><input type="radio" name="temp" value="Medium well"><span>Medium well</span></label>
-<label><input type="radio" name="temp" value="Well done"><span>Well done</span></label>
 </div></section>
 
-<section><h2>From the Sea</h2><p class="cap">Crab &amp; Lobster</p>
+<section><h2>From the Sea</h2><p class="cap">Crab or Lobster</p>
+<p class="hint">Choose one.</p>
 <div class="opts">
 <label><input type="radio" name="sea" value="Crab legs"><span>Crab legs</span></label>
 <label><input type="radio" name="sea" value="Lobster tail"><span>Lobster tail</span></label>
-<label><input type="radio" name="sea" value="Both, surf and turf"><span>Both</span></label>
-<label><input type="radio" name="sea" value="No seafood"><span>No seafood</span></label>
+<label><input type="radio" name="sea" value="Neither"><span>Neither</span></label>
+</div>
+<p class="cap" style="margin:18px 0 8px">Add-on</p>
+<div class="opts">
+<label><input type="checkbox" name="shrimp" value="Grilled shrimp"><span>Grilled shrimp</span></label>
 </div></section>
 
 <section><h2>Accompaniments</h2><p class="cap">Sides</p>
 <p class="hint">Choose up to three.</p>
 <div class="opts">
-<label><input type="checkbox" name="side" value="Loaded mashed potatoes"><span>Loaded mashed potatoes</span></label>
 <label><input type="checkbox" name="side" value="Garlic butter asparagus"><span>Garlic asparagus</span></label>
-<label><input type="checkbox" name="side" value="Creamed spinach"><span>Creamed spinach</span></label>
+<label><input type="checkbox" name="side" value="Brussels sprouts"><span>Brussels sprouts</span></label>
+<label><input type="checkbox" name="side" value="Au gratin potatoes"><span>Au gratin potatoes</span></label>
+<label><input type="checkbox" name="side" value="Roasted potatoes"><span>Roasted potatoes</span></label>
 <label><input type="checkbox" name="side" value="Mac and cheese"><span>Mac and cheese</span></label>
-<label><input type="checkbox" name="side" value="Roasted mushrooms"><span>Roasted mushrooms</span></label>
 <label><input type="checkbox" name="side" value="Caesar salad"><span>Caesar salad</span></label>
-<label><input type="checkbox" name="side" value="Twice-baked potato"><span>Twice-baked potato</span></label>
+<label><input type="checkbox" name="side" value="Garlic bread"><span>Garlic bread</span></label>
 </div></section>
 
 <section><h2>Special Requests</h2><p class="cap">Anything else?</p>
@@ -164,6 +194,13 @@ footer{text-align:center;color:var(--muted);font-style:italic;margin-top:28px;fo
       else e.textContent='';
     });
   });
+  f.querySelectorAll('input[name="app"]').forEach(function(c){
+    c.addEventListener('change',function(){
+      var e=document.getElementById('err');
+      if(vals('app').length>2){c.checked=false;e.textContent='Two appetizers, please. Swap one out!';}
+      else e.textContent='';
+    });
+  });
   function build(){
     var d = vals('date')[0] || document.getElementById('odate').value.trim();
     var L = ['WACK’S STEAKHOUSE · RESERVATION REQUEST'];
@@ -171,9 +208,12 @@ footer{text-align:center;color:var(--muted);font-style:italic;margin-top:28px;fo
     if(who) L.push('Party: '+who);
     L.push('Where: '+(vals('loc')[0]||'—'));
     L.push('When: '+(d||'—')+(vals('time')[0]?', '+vals('time')[0]:''));
-    L.push('Steaks: '+(vals('steak').join(', ')||'Chef’s choice'));
-    if(vals('temp')[0]) L.push('Cooked: '+vals('temp')[0]);
-    L.push('Seafood: '+(vals('sea')[0]||'Chef’s choice'));
+    L.push('Appetizers: '+(vals('app').join(', ')||'Chef’s choice'));
+    L.push('Steaks: Japanese A5 Wagyu, Picanha'+(vals('steak').length?', '+vals('steak').join(', '):''));
+    L.push('Cooked: Medium rare');
+    var sea=vals('sea')[0]||'', sh=vals('shrimp').length?'Grilled shrimp':'';
+    var seaList=[sea&&sea!=='Neither'?sea:'',sh].filter(Boolean).join(', ');
+    L.push('Seafood: '+(seaList||'None'));
     L.push('Sides: '+(vals('side').join(', ')||'Chef’s choice'));
     var n = document.getElementById('notes').value.trim();
     if(n) L.push('Requests: '+n);
